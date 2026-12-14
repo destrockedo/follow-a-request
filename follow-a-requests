@@ -1,0 +1,69 @@
+1.
+
+google.com       142.250.190.78
+github.com       140.82.112.4
+wikipedia.org    208.80.154.224
+
+
+2.
+
+1. the name: I type wikipedia.org.
+2. the DNS lookup: DNS looks up wikipedia.org.
+3. the IP address: DNS returns 208.80.154.224.
+4. the port: The browser connects using port 443.
+5. the program: The web server receives the request and sends a response.
+
+3.
+http://localhost:8080/games/7
+protocol       http
+host           localhost
+port           8080
+path           /games/7
+query string   none
+https://store.example.com/games
+protocol       https
+host           store.example.com
+port           443
+path           /games
+query string   none
+http://localhost:3000/games?genre=Action
+protocol       http
+host           localhost
+port           3000
+path           /games
+query string   genre=Action
+https://api.example.com:8443/games?maxPrice=20&multiplayer=true
+protocol       https
+host           api.example.com
+port           8443
+path           /games
+query string   maxPrice=20&multiplayer=true
+http://10.0.0.15:8080/studios/3/games
+protocol       http
+host           10.0.0.15
+port           8080
+path           /studios/3/games
+query string   none
+
+4.
+
+GET     /books       no body                 200
+GET     /books/5     no body                 200
+POST    /books       {"title":"New Book"}    201
+PUT     /books/5     {"title":"Updated Book"} 200
+DELETE  /books/5     no body                 204
+GET     /books/999   no body                 404
+POST    /books       invalid JSON            400
+PATCH   /books       no body                 405
+
+
+5.
+
+GET /books: Yes.
+GET /books/5: Yes.
+POST /books: No. Sending the request twice could create two books.
+PUT /books/5: Yes.
+DELETE /books/5: Yes.
+GET /books/999: Yes.
+POST /books with invalid JSON: Yes.
+PATCH /books: Yes.
